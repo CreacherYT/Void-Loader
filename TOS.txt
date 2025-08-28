@@ -1,0 +1,60 @@
+Terms of Service
+
+Effective Date: 8/27/25 10:44pm
+
+1. Acceptance of Terms
+
+By accessing or using this, you agree to be bound by these Terms of Service and all applicable laws, including the laws of the State of Florida. If you do not agree to these Terms, you must not use Void Loader .
+
+2. Purpose
+
+Void Loader is provided solely for educational, experimental, and personal use. It is open-source and provided “as is” without any warranties.
+
+3. Restrictions
+
+You may not use the Void Loader during school hours or in violation of Bay District Schools’ policies.
+
+You may not modify Void Loader for commercial purposes.
+Any misuse of the Void Loader in classroom settings or on school property is strictly at your own risk. Chase Domico is not responsible for any consequences arising from such use.
+
+4. Intellectual Property
+
+Chase Domico retains all rights, title, and interest in the Void Loader. Open-source use does not transfer ownership, and you must credit the author when redistributing or sharing the Void Loader.
+
+5. No Warranty
+
+The Void Loader is provided “as is”. Chase Domico expressly disclaims all warranties, including but not limited to:
+
+Merchantability
+
+Non-infringement
+
+Use of the Void Loader is entirely at your own risk.
+
+6. Limitation of Liability
+
+To the fullest extent permitted by Florida law, the author shall not be liable for any direct, indirect, incidental, special, consequential, or punitive damages arising out of or relating to your use or misuse of the Void Loader, including but not limited to:
+
+Loss of data
+
+Academic penalties
+
+Legal claims
+
+Any school disciplinary action
+
+7. Indemnification
+
+You agree to indemnify, defend, and hold harmless the author from any claims, damages, liabilities, or expenses arising from your use of the Void Loader, including misuse in school settings.
+
+8. Termination
+
+The author may terminate your access to the Void Loader at any time for violations of these Terms or applicable law. Termination does not relieve you of liability for prior misuse.
+
+9. Governing Law
+
+These Terms are governed by the laws of the State of Florida, without regard to conflict of law principles.
+
+10. Contact
+
+For questions regarding these Terms, contact the author directly at Domico1005@gmail.com .

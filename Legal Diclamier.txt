@@ -1,0 +1,13 @@
+Legal Disclaimer
+
+This software was developed independently outside of school hours for open-source educational purposes only. It is provided "as is," without warranty of any kind, express or implied, including, but not limited to, warranties of merchantability, fitness for a particular purpose, or non-infringement—to the maximum extent permitted under applicable law, including Florida law. 
+Open Source Guides
+Bay District Schools
+
+Under no circumstances shall the author, contributors, or licensors be held liable for any direct, indirect, incidental, special, consequential, punitive, or other damages arising out of or relating to the use—or misuse—of this software in any environment, including educational institutions.
+
+This tool is not endorsed by Bay District Schools or Bay County, and I expressly do not authorize or encourage its use during school hours or in violation of school policies. Any use of this software in a classroom setting is beyond my control or supervision.
+
+Any questions regarding its use on school property should be directed to school administrators, not the author. If you are affiliated with Bay County or Bay District Schools and have concerns, your sole remedy is to discontinue its use.
+
+This disclaimer is governed by the laws of the State of Florida.

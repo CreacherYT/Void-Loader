@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Re:Zero is peak fiction</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <style>
+    :root{
+      --bg:#0f1724;
+      --card:#0b1220;
+      --muted:#9aa4b2;
+      --accent:#6ee7b7;
+      --glass: rgba(255,255,255,0.03);
+      --radius:12px;
+    }
+    html,body{height:100%}
+    body {
+      font-family: Inter, system-ui, "Segoe UI", Roboto, Arial, sans-serif;
+      margin:0;
+      min-height:100%;
+      background: linear-gradient(180deg,#071025 0%, #0f1724 100%);
+      color: #dbe7f0;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:32px;
+      box-sizing:border-box;
+    }
+
+    .container{
+      width:100%;
+      max-width:960px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:16px;
+      padding:24px;
+      box-shadow: 0 8px 30px rgba(2,6,23,0.7);
+      border: 1px solid rgba(255,255,255,0.03);
+    }
+
+    header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      margin-bottom:16px;
+    }
+    h1{font-size:1.25rem;margin:0}
+    .sub{color:var(--muted); font-size:.9rem}
+
+    button {
+      appearance:none;
+      border: none;
+      background: linear-gradient(90deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+      color:var(--accent);
+      padding:10px 14px;
+      border-radius:10px;
+      cursor:pointer;
+      font-weight:600;
+      box-shadow: inset 0 -1px 0 rgba(0,0,0,0.2);
+      transition:transform .12s ease, box-shadow .12s ease;
+    }
+    button:hover{ transform:translateY(-2px) }
+
+    .hint { color: var(--muted); margin-top: .75rem; font-size: .95rem; }
+
+    @media (max-width:640px){
+      .container{padding:16px}
+      header{gap:8px;flex-direction:column;align-items:flex-start}
+    }
+
+    button:focus{outline:2px solid rgba(110,231,183,0.12); outline-offset:2px}
+  </style>
+</head>
+<body>
+  <div class="container" role="main">
+    <header>
+      <div>
+        <h1>Game Tab</h1>
+      </div>
+      <button id="openBtn" type="button">Click Here</button>
+    </header>
+
+    <p class="hint">This will and may get you in trouble thats on you pal womp womp.</p>
+    <p class="hint">This can also be changed to anyone's liking so if someone is evil and knows how to code, uhhh just be careful...</p>
+
+  <script>
+    function openBlankTab() {
+      const win = window.open('about:blank', '_blank');
+      if (!win) {
+        alert('Welp ur cooked lil vro.');
+        return;
+      }
+
+      win.document.open();
+      win.document.write(`<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Void Loader</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <style>
+    :root{--bg:#0b1220;--accent:#6ee7b7;--muted:#9aa4b2;--glass:rgba(255,255,255,0.02)}
+    html,body{height:100%;margin:0;font-family:Inter,system-ui,Arial,sans-serif;background:#0b1220;color:#dbe7f0}
+    .wrap{padding:18px;max-width:1100px;margin:0 auto;box-sizing:border-box}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); border-radius:16px;padding:16px; border:1px solid rgba(255,255,255,0.03); box-shadow: 0 10px 30px rgba(2,6,23,0.6)}
+    h2{margin:0 0 8px 0;font-size:1.1rem}
+    .controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
+    input[type=file]{display:none}
+    .file-label{
+      display:inline-flex;align-items:center;gap:8px;padding:10px 12px;border-radius:10px;background:var(--glass);border:1px dashed rgba(255,255,255,0.04);cursor:pointer;font-weight:600;color:var(--accent)
+    }
+    .btn{padding:9px 12px;border-radius:10px;border:none;background:transparent;color:var(--accent);font-weight:700;cursor:pointer}
+    .dropzone{margin-top:12px;border-radius:12px;padding:18px;border:1px dashed rgba(255,255,255,0.04);min-height:88px;display:flex;align-items:center;justify-content:center;color:var(--muted)}
+    iframe{width:100%;height:72vh;border-radius:10px;border:1px solid rgba(255,255,255,0.03);margin-top:14px;background:white}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <h2>Void Loader V:1</h2>
+      <div class="controls">
+        <label class="file-label" for="fileInput">Choose .html file
+          <input id="fileInput" type="file" accept=".html,.htm">
+        </label>
+        <button id="loadBtn" class="btn">Load</button>
+        <button id="fullBtn" class="btn">Full Screen</button>
+      </div>
+      <div id="dropzone" class="dropzone">Drop an HTML file here to load it(only works for small frame)</div>
+      <iframe id="previewFrame" sandbox="allow-scripts allow-same-origin"></iframe>
+    </div>
+  </div>
+
+  <script>
+    (function(){
+      const fileInput = document.getElementById('fileInput');
+      const loadBtn = document.getElementById('loadBtn');
+      const fullBtn = document.getElementById('fullBtn');
+      const previewFrame = document.getElementById('previewFrame');
+      const dropzone = document.getElementById('dropzone');
+
+      function writeToIframe(html) {
+        const doc = previewFrame.contentWindow.document;
+        doc.open(); doc.write(html); doc.close();
+      }
+
+      function openInNewTab(html) {
+        const newTab = window.open('about:blank','_blank');
+        if (!newTab) return alert('Popup blocked!');
+        newTab.document.open();
+        newTab.document.write(html);
+        newTab.document.close();
+      }
+
+      function readFile(file, callback){
+        const reader = new FileReader();
+        reader.onload = (e) => callback(e.target.result);
+        reader.readAsText(file);
+      }
+
+      loadBtn.addEventListener('click', () => {
+        if (!fileInput.files.length) {
+          alert('WOAH BUD, hold ur horses. Lets think about what you did wrong...');
+          return;
+        }
+        readFile(fileInput.files[0], writeToIframe);
+      });
+
+      fullBtn.addEventListener('click', () => {
+        if (!fileInput.files.length) {
+          alert('I think you did smth wrong pal. LOCK TF IN');
+          return;
+        }
+        readFile(fileInput.files[0], openInNewTab);
+      });
+
+      ['dragenter','dragover'].forEach(ev => {
+        dropzone.addEventListener(ev, (e) => { e.preventDefault(); dropzone.style.borderColor='var(--accent)' });
+      });
+      ['dragleave','drop'].forEach(ev => {
+        dropzone.addEventListener(ev, (e) => { e.preventDefault(); dropzone.style.borderColor='rgba(255,255,255,0.04)' });
+      });
+      dropzone.addEventListener('drop', (e) => {
+        const f = e.dataTransfer.files[0];
+        if (f) readFile(f, writeToIframe);
+      });
+    })();
+  <\/script>
+  <p class="hint">Thank you for accepting the TOS and LD</p>
+</body>
+</html>`);
+      win.document.close();
+    }
+
+    document.getElementById('openBtn').addEventListener('click', () => openBlankTab());
+  </script>
+<button id="TOSB" type="button">TOS</button>     <p class="hint">By continuing you accept the TOS and Legal Diclamier</p>
+  </div>
+  <script>
+    function openBlankTabTOSB() {
+      const win = window.open('about:blank', '_blank');
+      if (!win) {
+        alert('Welp ur cooked lil vro.');
+        return;
+      }
+
+      win.document.open();
+      win.document.write(`<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Void Loader TOS</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <style>
+    :root{--bg:#0b1220;--accent:#6ee7b7;--muted:#9aa4b2;--glass:rgba(255,255,255,0.02)}
+    html,body{height:100%;margin:0;font-family:Inter,system-ui,Arial,sans-serif;background:#0b1220;color:#dbe7f0}
+    .wrap{padding:18px;max-width:1100px;margin:0 auto;box-sizing:border-box}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); border-radius:16px;padding:16px; border:1px solid rgba(255,255,255,0.03); box-shadow: 0 10px 30px rgba(2,6,23,0.6)}
+    h2{margin:0 0 8px 0;font-size:1.1rem}
+    .controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
+    input[type=file]{display:none}
+    .file-label{
+      display:inline-flex;align-items:center;gap:8px;padding:10px 12px;border-radius:10px;background:var(--glass);border:1px dashed rgba(255,255,255,0.04);cursor:pointer;font-weight:600;color:var(--accent)
+    }
+    .btn{padding:9px 12px;border-radius:10px;border:none;background:transparent;color:var(--accent);font-weight:700;cursor:pointer}
+    .dropzone{margin-top:12px;border-radius:12px;padding:18px;border:1px dashed rgba(255,255,255,0.04);min-height:88px;display:flex;align-items:center;justify-content:center;color:var(--muted)}
+    iframe{width:100%;height:72vh;border-radius:10px;border:1px solid rgba(255,255,255,0.03);margin-top:14px;background:white}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <h1>Void Loader TOS and LD</h1>
+                 <p class="hint">Legal Disclaimer
+
+This software was developed independently outside of school hours for open-source educational purposes only. It is provided "as is," without warranty of any kind, express or implied, including, but not limited to, warranties of merchantability, fitness for a particular purpose, or non-infringement—to the maximum extent permitted under applicable law, including Florida law. 
+Open Source Guides
+Bay District Schools
+
+Under no circumstances shall the author, contributors, or licensors be held liable for any direct, indirect, incidental, special, consequential, punitive, or other damages arising out of or relating to the use—or misuse—of this software in any environment, including educational institutions.
+
+This tool is not endorsed by Bay District Schools or Bay County, and I expressly do not authorize or encourage its use during school hours or in violation of school policies. Any use of this software in a classroom setting is beyond my control or supervision.
+
+Any questions regarding its use on school property should be directed to school administrators, not the author. If you are affiliated with Bay County or Bay District Schools and have concerns, your sole remedy is to discontinue its use.
+
+This disclaimer is governed by the laws of the State of Florida.</p>
+</br>
+<p class="hint">Terms of Service:
+
+Effective Date: 8/27/25 10:44pm
+
+1. Acceptance of Terms
+
+By accessing or using this, you agree to be bound by these Terms of Service and all applicable laws, including the laws of the State of Florida. If you do not agree to these Terms, you must not use Void Loader .
+
+2. Purpose
+
+Void Loader is provided solely for educational, experimental, and personal use. It is open-source and provided “as is” without any warranties.
+
+3. Restrictions
+
+You may not use the Void Loader during school hours or in violation of Bay District Schools’ policies.
+
+You may not modify Void Loader for commercial purposes.
+Any misuse of the Void Loader in classroom settings or on school property is strictly at your own risk. Chase Domico is not responsible for any consequences arising from such use.
+
+4. Intellectual Property
+
+Chase Domico retains all rights, title, and interest in the Void Loader. Open-source use does not transfer ownership, and you must credit the author when redistributing or sharing the Void Loader.
+
+5. No Warranty
+
+The Void Loader is provided “as is”. Chase Domico expressly disclaims all warranties, including but not limited to:
+
+Merchantability
+
+Non-infringement
+
+Use of the Void Loader is entirely at your own risk.
+
+6. Limitation of Liability
+
+To the fullest extent permitted by Florida law, the author shall not be liable for any direct, indirect, incidental, special, consequential, or punitive damages arising out of or relating to your use or misuse of the Void Loader, including but not limited to:
+
+Loss of data
+
+Academic penalties
+
+Legal claims
+
+Any school disciplinary action
+
+7. Indemnification
+
+You agree to indemnify, defend, and hold harmless the author from any claims, damages, liabilities, or expenses arising from your use of the Void Loader, including misuse in school settings.
+
+8. Termination
+
+The author may terminate your access to the Void Loader at any time for violations of these Terms or applicable law. Termination does not relieve you of liability for prior misuse.
+
+9. Governing Law
+
+These Terms are governed by the laws of the State of Florida, without regard to conflict of law principles.
+
+10. Contact
+
+For questions regarding these Terms, contact the author directly at Domico1005@gmail.com .</p>
+</body>
+</html>`);
+      win.document.close();
+    }
+
+    document.getElementById('TOSB').addEventListener('click', () => openBlankTabTOSB());
+  </script>
+  <noscript>JS FOR CODE NO WORK.</noscript>
+</body>
+</html>
